@@ -170,6 +170,10 @@ repositories {
     maven { // NeoForge config api port, needed by ponder
         url = uri("https://raw.githubusercontent.com/Fuzss/modresources/main/maven")
     }
+
+    maven { url = uri("https://maven.createmod.net") } // Ponder, Flywheel
+    maven { url = uri("https://mvn.devos.one/snapshots") } // Registrate
+    maven { url = uri("https://raw.githubusercontent.com/Fuzss/modresources/main/maven") } // NeoForge config api port, needed by ponder
 }
 
 dependencies {
@@ -183,6 +187,18 @@ dependencies {
     compileOnlyApi(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
     runtimeOnly(("team.lodestar.lodestone:lodestone:${property("minecraft_version")}-${property("lodestone_version")}"))
 
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${property("minecraft_version")}:${property("flywheel_version")}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${property("minecraft_version")}:${property("flywheel_version")}")
+    runtimeOnly("dev.engine-room.vanillin:vanillin-neoforge-${property("minecraft_version")}:${property("vanillin_version")}")
+
+    implementation("com.tterrag.registrate:Registrate:${property("registrate_version")}")
+    implementation("net.createmod.ponder:ponder-neoforge:${property("ponder_version")}+mc${property("minecraft_version")}")
+
+    implementation("com.simibubi.create:create-${property("minecraft_version")}:${property("create_version")}") {
+        isTransitive = false
+    }
+    implementation("curse.maven:create-fluid-1346709:8201361")
+    implementation("curse.maven:architects-palette-433862:6861008")
 }
 
 val generateModMetadata by tasks.registering(ProcessResources::class) {
